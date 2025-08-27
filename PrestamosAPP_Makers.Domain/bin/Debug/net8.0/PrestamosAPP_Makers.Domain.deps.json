@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "PrestamosAPP_Makers.Domain/1.0.0": {
+        "runtime": {
+          "PrestamosAPP_Makers.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "PrestamosAPP_Makers.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

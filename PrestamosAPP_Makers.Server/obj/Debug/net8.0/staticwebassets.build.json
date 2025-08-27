@@ -1,0 +1,24 @@
+{
+  "Version": 1,
+  "Hash": "dDkRA3K3DVN0QCH3ENhQ4On1Yvb0wHuu3fRrDtgzVAY=",
+  "Source": "PrestamosAPP_Makers.Server",
+  "BasePath": "_content/PrestamosAPP_Makers.Server",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [
+    {
+      "Identity": "C:\\Users\\Admin\\source\\repos\\PrestamosAPP_Makers\\prestamosapp_makers.client\\prestamosapp_makers.client.esproj",
+      "Version": 2,
+      "Source": "prestamosapp_makers.client",
+      "GetPublishAssetsTargets": "GetCurrentProjectPublishStaticWebAssetItems",
+      "AdditionalPublishProperties": "Configuration=Debug;Platform=AnyCPU",
+      "AdditionalPublishPropertiesToRemove": "WebPublishProfileFile;TargetFramework",
+      "GetBuildAssetsTargets": "GetCurrentProjectBuildStaticWebAssetItems",
+      "AdditionalBuildProperties": "Configuration=Debug;Platform=AnyCPU",
+      "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework"
+    }
+  ],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

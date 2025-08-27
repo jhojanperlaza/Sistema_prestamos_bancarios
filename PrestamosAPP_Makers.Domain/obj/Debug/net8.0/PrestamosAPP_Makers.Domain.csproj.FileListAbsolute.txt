@@ -1,0 +1,11 @@
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Domain\bin\Debug\net8.0\PrestamosAPP_Makers.Domain.deps.json
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Domain\bin\Debug\net8.0\PrestamosAPP_Makers.Domain.dll
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Domain\bin\Debug\net8.0\PrestamosAPP_Makers.Domain.pdb
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Domain\obj\Debug\net8.0\PrestamosAPP_Makers.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Domain\obj\Debug\net8.0\PrestamosAPP_Makers.Domain.AssemblyInfoInputs.cache
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Domain\obj\Debug\net8.0\PrestamosAPP_Makers.Domain.AssemblyInfo.cs
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Domain\obj\Debug\net8.0\PrestamosAPP_Makers.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Domain\obj\Debug\net8.0\PrestamosAPP_Makers.Domain.dll
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Domain\obj\Debug\net8.0\refint\PrestamosAPP_Makers.Domain.dll
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Domain\obj\Debug\net8.0\PrestamosAPP_Makers.Domain.pdb
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Domain\obj\Debug\net8.0\ref\PrestamosAPP_Makers.Domain.dll

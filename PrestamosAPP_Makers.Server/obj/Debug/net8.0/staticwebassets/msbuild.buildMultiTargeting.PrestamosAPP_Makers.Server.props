@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\PrestamosAPP_Makers.Server.props" />
+</Project>

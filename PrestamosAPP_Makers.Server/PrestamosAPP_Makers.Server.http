@@ -1,0 +1,6 @@
+@PrestamosAPP_Makers.Server_HostAddress = http://localhost:5016
+
+GET {{PrestamosAPP_Makers.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

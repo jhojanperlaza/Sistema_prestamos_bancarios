@@ -1,0 +1,10 @@
+{
+"SpaProxyServer": {
+"ServerUrl": "https://localhost:58109",
+"RedirectUrl": "",
+"LaunchCommand": "npm run dev",
+"WorkingDirectory": "C:\\Users\\Admin\\source\\repos\\PrestamosAPP_Makers\\PrestamosAPP_Makers.Server\\..\\prestamosapp_makers.client",
+"MaxTimeoutInSeconds": "120",
+"KeepRunning": "false"
+}
+}

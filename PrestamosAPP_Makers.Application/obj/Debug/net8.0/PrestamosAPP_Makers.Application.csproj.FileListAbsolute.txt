@@ -1,0 +1,15 @@
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\bin\Debug\net8.0\PrestamosAPP_Makers.Application.deps.json
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\bin\Debug\net8.0\PrestamosAPP_Makers.Application.dll
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\bin\Debug\net8.0\PrestamosAPP_Makers.Application.pdb
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\bin\Debug\net8.0\PrestamosAPP_Makers.Domain.dll
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\bin\Debug\net8.0\PrestamosAPP_Makers.Domain.pdb
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\obj\Debug\net8.0\PrestamosAPP_Makers.Application.csproj.AssemblyReference.cache
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\obj\Debug\net8.0\PrestamosAPP_Makers.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\obj\Debug\net8.0\PrestamosAPP_Makers.Application.AssemblyInfoInputs.cache
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\obj\Debug\net8.0\PrestamosAPP_Makers.Application.AssemblyInfo.cs
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\obj\Debug\net8.0\PrestamosAPP_Makers.Application.csproj.CoreCompileInputs.cache
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\obj\Debug\net8.0\Prestamo.7DD7E85D.Up2Date
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\obj\Debug\net8.0\PrestamosAPP_Makers.Application.dll
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\obj\Debug\net8.0\refint\PrestamosAPP_Makers.Application.dll
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\obj\Debug\net8.0\PrestamosAPP_Makers.Application.pdb
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\obj\Debug\net8.0\ref\PrestamosAPP_Makers.Application.dll
