@@ -13,11 +13,25 @@ namespace PrestamosAPP_Makers.Infrastructure.Repositories
         public Task<Prestamo?> GetByIdAsync(Guid id, CancellationToken ct)
             => _db.Prestamos.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, ct);
 
+        public async Task<IReadOnlyList<Prestamo>> GetAllAsync(CancellationToken ct)
+        {
+            return await _db.Prestamos
+                .AsNoTracking()
+                .Include(p => p.Usuario)                 
+                .OrderByDescending(p => p.CreadoEn)    
+                .ToListAsync(ct);
+        }
+
+
         public async Task<IReadOnlyList<Prestamo>> GetByEstadoAsync(PrestamoEstado estado, CancellationToken ct)
             => await _db.Prestamos.AsNoTracking().Where(x => x.Estado == estado).ToListAsync(ct);
 
         public async Task<IReadOnlyList<Prestamo>> GetByUsuarioAsync(Guid usuarioId, CancellationToken ct)
-            => await _db.Prestamos.AsNoTracking().Where(x => x.UsuarioId == usuarioId).ToListAsync(ct);
+        {
+            return await _db.Prestamos.AsNoTracking()
+                .Where(x => x.UsuarioId == usuarioId)
+                .ToListAsync(ct);
+        }
 
         public Task AddAsync(Prestamo p, CancellationToken ct)
         { _db.Prestamos.Add(p); return Task.CompletedTask; }

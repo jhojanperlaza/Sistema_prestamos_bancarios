@@ -82,3 +82,4 @@ C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Server\bin\D
 C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Server\bin\Debug\net8.0\PrestamosAPP_Makers.Infrastructure.pdb
 C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Server\bin\Debug\net8.0\PrestamosAPP_Makers.Application.pdb
 C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Server\bin\Debug\net8.0\PrestamosAPP_Makers.Domain.pdb
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Server\obj\Debug\net8.0\PrestamosAPP_Makers.Server.sourcelink.json

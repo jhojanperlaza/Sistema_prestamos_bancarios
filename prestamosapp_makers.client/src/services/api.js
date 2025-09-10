@@ -1,56 +1,68 @@
-// Persistencia simple en localStorage
-const LS_KEY = "loans:data";
-const seedUsers = [
-    { email: "usuario@test.com", password: "123", role: "user", name: "Usuario" },
-    { email: "admin@test.com", password: "123", role: "admin", name: "Admin Admin" },
-];
+import { parseJwt } from "../services/jwt";
+const ORIGIN = import.meta.env.VITE_API_URL ?? "";
 
-function readLoans() {
-    const raw = localStorage.getItem(LS_KEY);
-    return raw ? JSON.parse(raw) : [];
-}
-function writeLoans(data) {
-    localStorage.setItem(LS_KEY, JSON.stringify(data));
-}
-
-// ---------- "Autenticación" dummy ----------
-export async function login(email, password) {
-    const match = seedUsers.find(u => u.email === email && u.password === password);
-    if (!match) throw new Error("Credenciales inválidas");
-    return { email: match.email, role: match.role, name: match.name };
-}
-
-// ---------- Préstamos ----------
-let _id = Date.now();
-
-export async function requestLoan({ email, amount, termMonths }) {
-    const loans = readLoans();
-    const loan = {
-        id: (++_id).toString(),
-        email,
-        amount: Number(amount),
-        termMonths: Number(termMonths),
-        createdAt: new Date().toISOString(),
-        status: "pendiente",
+async function http(path, options = {}) {
+    const token = localStorage.getItem("token"); // JWT guardado
+    const headers = {
+        "Content-Type": "application/json",
+        ...(options.headers || {}),
     };
-    loans.push(loan);
-    writeLoans(loans);
-    return loan;
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+
+    const url = `${ORIGIN}/api${path}`;
+    const res = await fetch(url, { ...options, headers });
+    if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        throw new Error(text || `HTTP ${res.status}`);
+    }
+    const len = res.headers.get("content-length");
+    const ctype = res.headers.get("content-type") || "";
+    if (res.status === 204 || len === "0" || !ctype.includes("application/json")) return null;
+
+    return res.json();
 }
 
-export async function getMyLoans(email) {
-    return readLoans().filter(x => x.email === email).sort((a, b) => b.id - a.id);
+// ------------------- Auth -------------------
+export async function login(email, password) {
+    const res = await http("/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ correo: email, password }),
+    });
+
+    // Backend devuelve { token: "..." }
+    localStorage.setItem("token", res.token);
+    return res;
+}
+
+export function logout() {
+    localStorage.removeItem("token");
+}
+
+// ------------------- Prestamo -------------------
+export async function requestLoan({ usuarioId, amount, termMonths }) {
+    return http("/prestamos", {
+        method: "POST",
+        body: JSON.stringify({
+            usuarioId,
+            monto: Number(amount),
+            plazoMeses: Number(termMonths),
+        }),
+    });
+}
+
+export async function getMyLoans() {
+    const token = localStorage.getItem("token");
+    const sub = parseJwt(token).sub;
+    return http(`/prestamos/usuario/${encodeURIComponent(sub)}`);
 }
 
 export async function adminGetAllLoans() {
-    return readLoans().sort((a, b) => b.id - a.id);
+    return http("/prestamos");
 }
 
 export async function adminUpdateStatus({ id, status }) {
-    const loans = readLoans();
-    const idx = loans.findIndex(x => x.id === id);
-    if (idx === -1) throw new Error("Préstamo no encontrado");
-    loans[idx].status = status; // "aprobado" | "rechazado" | "pendiente"
-    writeLoans(loans);
-    return loans[idx];
+    return http("/prestamos/cambiar-estado", {
+        method: "POST",
+        body: JSON.stringify({ PrestamoId: id, Aprobar: status }),
+    });
 }

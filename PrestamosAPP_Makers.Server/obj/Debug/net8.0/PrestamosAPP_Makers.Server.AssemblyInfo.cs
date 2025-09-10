@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PrestamosAPP_Makers.Server")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6e46d0adfc0d1bddfb6970f75aa23f1ea3ce2264")]
 [assembly: System.Reflection.AssemblyProductAttribute("PrestamosAPP_Makers.Server")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PrestamosAPP_Makers.Server")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

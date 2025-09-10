@@ -1,47 +1,102 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "../context/AuthContext.jsx";
-import { getMyLoans, requestLoan } from "../services/api.js";
+import { useAuth } from "../context/AuthContext";
+import { getMyLoans, requestLoan } from "../services/api";
 import { useNavigate } from "react-router-dom";
+
+//Helpers
+function estadoInfo(raw) {
+    const s = (raw ?? "").toString().toLowerCase();
+
+    if (s === "1" || s === "aprobado" || s === "approved")
+        return { label: "Aprobado", badge: "success" };
+
+    if (s === "2" || s === "rechazado" || s === "rejected")
+        return { label: "Rechazado", badge: "danger" };
+
+    return { label: "Pendiente", badge: "secondary" };
+}
 
 export default function UserDashboard() {
     const { user, logout } = useAuth();
     const nav = useNavigate();
+
     const [amount, setAmount] = useState("");
     const [term, setTerm] = useState("");
     const [loans, setLoans] = useState([]);
     const [msg, setMsg] = useState("");
+    const [err, setErr] = useState("");
+    const [loading, setLoading] = useState(true);
 
     async function load() {
-        const data = await getMyLoans(user.email);
-        setLoans(data);
+        setErr("");
+        try {
+            const data = await getMyLoans();
+            setLoans(Array.isArray(data) ? data : []);
+        } catch (e) {
+            console.error("getMyLoans error:", e);
+            setErr("No se pudieron cargar tus préstamos.");
+        } finally {
+            setLoading(false);
+        }
     }
-    useEffect(() => { load(); }, []);
+
+    useEffect(() => {
+        if (!user) {
+            setLoading(false);           
+            nav("/login", { replace: true });
+            return;
+        }
+        const t = user.token || localStorage.getItem("token");
+        if (!t) {
+            setErr("No hay sesión activa.");
+            setLoading(false);          
+            return;
+        }
+        load();
+    }, [user?.token]);
 
     const submit = async (e) => {
         e.preventDefault();
         setMsg("");
+        setErr("");
+
         if (!amount || !term || Number(amount) <= 0 || Number(term) <= 0) {
-            setMsg("Monto y plazo deben ser mayores a 0"); return;
+            setErr("Monto y plazo deben ser mayores a 0");
+            return;
         }
-        await requestLoan({ email: user.email, amount, termMonths: term });
-        setAmount(""); setTerm("");
-        setMsg("Solicitud enviada");
-        load();
+
+        try {
+
+            await requestLoan({ usuarioId: user.id, amount, termMonths: term });
+
+            setAmount("");
+            setTerm("");
+            setMsg("Solicitud enviada");
+            await load();
+        } catch (e) {
+            console.error("requestLoan error:", e);
+            setErr("No se pudo enviar la solicitud.");
+        }
     };
 
     const exit = () => { logout(); nav("/login"); };
 
+    if (loading) return <div className="container py-4">Cargando.....</div>;
+
     return (
         <div className="container py-4">
             <div className="d-flex justify-content-between align-items-center mb-4">
-                <h3>Bienvenido, {user.name}</h3>
-                <button className="btn btn-outline-dark" onClick={exit}>log out</button>
+                <h3>Bienvenido, {user?.name || user?.email}</h3>
+                <button className="btn btn-outline-dark" onClick={exit}>Cerrar sesion</button>
             </div>
+
+            {err && <div className="alert alert-danger">{err}</div>}
+            {msg && <div className="alert alert-success">{msg}</div>}
 
             <div className="row g-4">
                 <div className="col-md-6">
                     <div className="card shadow p-3">
-                        <h5>Solicitar Prestamo</h5>
+                        <h5>Solicitar prestamo</h5>
                         <form onSubmit={submit}>
                             <div className="mb-3">
                                 <label className="form-label">Monto</label>
@@ -63,7 +118,6 @@ export default function UserDashboard() {
                                     onChange={e => setTerm(e.target.value)}
                                 />
                             </div>
-                            {msg && <div className="alert alert-success">{msg}</div>}
                             <button className="btn btn-dark w-100">Solicitar</button>
                         </form>
                     </div>
@@ -71,17 +125,21 @@ export default function UserDashboard() {
 
                 <div className="col-md-6">
                     <div className="card shadow p-3">
-                        <h5>Mis Prestamos</h5>
+                        <h5>Mis prestamos</h5>
                         {loans.length === 0 && <p className="text-muted">No tienes solicitudes.</p>}
                         <ul className="list-group">
-                            {loans.map(l => (
-                                <li key={l.id} className="list-group-item d-flex justify-content-between">
-                                    <span><b>Monto:</b> ${l.amount}  <b>Plazo:</b> {l.termMonths}m</span>
-                                    <span className={`badge bg-${l.status === "aprobado" ? "success" : l.status === "rechazado" ? "danger" : "secondary"}`}>
-                                        {l.status}
-                                    </span>
-                                </li>
-                            ))}
+                            {loans.map(l => {
+                                const monto = l.monto ?? l.amount;
+                                const plazo = l.plazoMeses ?? l.termMonths;
+                                const { label, badge } = estadoInfo(l.estado ?? l.status);
+
+                                return (
+                                    <li key={l.id} className="list-group-item d-flex justify-content-between align-items-center">
+                                        <span><b>Monto:</b> ${monto} <b>Plazo:</b> {plazo}meses</span>
+                                        <span className={`badge rounded-pill bg-${badge}`}>{label}</span>
+                                    </li>
+                                );
+                            })}
                         </ul>
                     </div>
                 </div>

@@ -13,3 +13,4 @@ C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\
 C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\obj\Debug\net8.0\refint\PrestamosAPP_Makers.Application.dll
 C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\obj\Debug\net8.0\PrestamosAPP_Makers.Application.pdb
 C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\obj\Debug\net8.0\ref\PrestamosAPP_Makers.Application.dll
+C:\Users\Admin\source\repos\PrestamosAPP_Makers\PrestamosAPP_Makers.Application\obj\Debug\net8.0\PrestamosAPP_Makers.Application.sourcelink.json

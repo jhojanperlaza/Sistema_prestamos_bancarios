@@ -12,6 +12,7 @@ namespace PrestamosAPP_Makers.Application.Abstractions
     public interface IPrestamoRepository
     {
         Task<Prestamo?> GetByIdAsync(Guid id, CancellationToken ct);
+        Task<IReadOnlyList<Prestamo>> GetAllAsync(CancellationToken ct);
         Task<IReadOnlyList<Prestamo>> GetByEstadoAsync(PrestamoEstado estado, CancellationToken ct);
         Task<IReadOnlyList<Prestamo>> GetByUsuarioAsync(Guid usuarioId, CancellationToken ct);
         Task AddAsync(Prestamo p, CancellationToken ct);

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { login as apiLogin } from "../services/api.js";
-import { useAuth } from "../context/AuthContext.jsx";
+import { useAuth } from "../context/AuthContext";
 
 export default function Login() {
     const [email, setEmail] = useState("");
@@ -15,52 +14,47 @@ export default function Login() {
         setError("");
         if (!email || !pwd) { setError("Completa todos los campos"); return; }
         try {
-            const u = await apiLogin(email, pwd);
-            login(u);
+            const u = await login(email, pwd);
+            console.log(u.role)
             nav(u.role === "admin" ? "/admin" : "/usuario");
         } catch (err) {
-            setError(err.message);
+            setError("Credenciales inválidas");
+            console.log(err)
         }
     };
 
     return (
         <div className="container d-flex align-items-center justify-content-center vh-100">
-            <div className="card shadow p-4" style={{ maxWidth: "400px", width: "100%" }}>
-                <h4 className="mb-3 text-center">Log in</h4>
+            <div className="card p-4" style={{ maxWidth: "400px", width: "100%" }}>
+                <h4 className="mb-3 text-center">Inicio</h4>
                 <p className="text-muted text-center">Ingrese sus credenciales para acceder</p>
 
                 <form onSubmit={onSubmit}>
                     <div className="mb-3">
-                        <label className="form-label">Email</label>
+                        <label>Email</label>
                         <input
                             type="email"
                             className="form-control"
-                            placeholder="Email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                         />
                     </div>
 
                     <div className="mb-3">
-                        <label className="form-label">Password</label>
+                        <label>Password</label>
                         <input
                             type="password"
                             className="form-control"
-                            placeholder="password"
                             value={pwd}
                             onChange={(e) => setPwd(e.target.value)}
                         />
                     </div>
 
                     {error && <div className="alert alert-danger">{error}</div>}
-
-                    <button type="submit" className="btn btn-dark w-100">Ingresar</button>
+                    <button type="submit" className="btn btn-dark w-100">
+                        Ingresar
+                    </button>
                 </form>
-
-                <div className="mt-3 text-muted small">
-                    <b>Usuario:</b> usuario@test.com / 123 <br />
-                    <b>Admin:</b> admin@test.com / 123
-                </div>
             </div>
         </div>
     );

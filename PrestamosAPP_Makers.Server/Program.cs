@@ -30,11 +30,20 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 // CORS (Vite 5173)
+const string DevCors = "DevCors";
 builder.Services.AddCors(opt =>
 {
-    opt.AddPolicy("vite", p => p.WithOrigins("http://localhost:5173")
-                                .AllowAnyHeader()
-                                .AllowAnyMethod());
+    opt.AddPolicy(DevCors, policy =>
+        policy
+            .WithOrigins(
+                "http://localhost:5173",  // Vite
+                "https://localhost:5173",
+                "http://localhost:58109", // puerto aleatorio que muestra tu consola
+                "https://localhost:58109"
+            )
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+    );
 });
 
 // JWT
@@ -63,7 +72,7 @@ app.UseSwagger();
 app.UseSwaggerUI();
 
 app.UseHttpsRedirection();
-app.UseCors("vite");
+app.UseCors(DevCors);
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -102,6 +111,13 @@ using (var scope = app.Services.CreateScope())
             Nombre = "Admin",
             Rol = PrestamosAPP_Makers.Domain.Entidades.Roles.Admin,
             PasswordHash = Hash("Admin123*")
+        });
+        db.Usuarios.Add(new PrestamosAPP_Makers.Domain.Entidades.Usuario
+        {
+            Correo = "client@makers.local",
+            Nombre = "Jhojan",
+            Rol = PrestamosAPP_Makers.Domain.Entidades.Roles.Cliente,
+            PasswordHash = Hash("Admin1234*")
         });
 
         await db.SaveChangesAsync();

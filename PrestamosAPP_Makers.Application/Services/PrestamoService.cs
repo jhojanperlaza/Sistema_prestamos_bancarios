@@ -13,6 +13,7 @@ namespace PrestamosAPP_Makers.Application.Services
     public interface IPrestamoService
     {
         Task<Prestamo> CrearAsync(CrearPrestamoDto dto, CancellationToken ct);
+        Task<IReadOnlyList<PrestamoDto>> GetAllAsync(CancellationToken ct);
         Task<Prestamo?> ObtenerAsync(Guid id, CancellationToken ct);
         Task<IReadOnlyList<Prestamo>> ListarPorEstadoAsync(PrestamoEstado estado, CancellationToken ct);
         Task<IReadOnlyList<Prestamo>> ListarPorUsuarioAsync(Guid usuarioId, CancellationToken ct);
@@ -33,25 +34,49 @@ namespace PrestamosAPP_Makers.Application.Services
         private static string KeyPrestamo(Guid id) => $"prestamo:{id}";
         private static string KeyEstado(PrestamoEstado e) => $"prestamos:estado:{(int)e}";
 
+        public async Task<IReadOnlyList<PrestamoDto>> GetAllAsync(CancellationToken ct)
+        {
+            var prestamos = await _repo.GetAllAsync(ct);
+            return prestamos.Select(MapToDto).ToList();
+        }
+
+        private static PrestamoDto MapToDto(Prestamo p) =>
+            new PrestamoDto(
+                p.Id,
+                p.UsuarioId,
+                p.Usuario?.Correo,
+                p.Monto,
+                p.PlazoMeses,
+                p.TasaAnual,
+                p.Estado.ToString(),
+                p.CreadoEn
+            );
+
         public async Task<Prestamo> CrearAsync(CrearPrestamoDto dto, CancellationToken ct)
         {
             if (dto.Monto <= 0) throw new ArgumentException("Monto inválido");
             if (dto.PlazoMeses <= 0) throw new ArgumentException("Plazo inválido");
-
-            var p = new Prestamo
+            try 
             {
-                UsuarioId = dto.UsuarioId,
-                Monto = dto.Monto,
-                PlazoMeses = dto.PlazoMeses,
-                TasaAnual = dto.TasaAnual
-            };
+                var p = new Prestamo
+                {
+                    UsuarioId = dto.UsuarioId,
+                    Monto = dto.Monto,
+                    PlazoMeses = dto.PlazoMeses,
+                    TasaAnual = dto.TasaAnual
+                };
 
-            await _repo.AddAsync(p, ct);
-            await _uow.SaveChangesAsync(ct);
+                await _repo.AddAsync(p, ct);
+                await _uow.SaveChangesAsync(ct);
 
-            _cache.Remove(KeyEstado(PrestamoEstado.Pendiente));
-            _cache.Set(KeyPrestamo(p.Id), p, TimeSpan.FromMinutes(5));
-            return p;
+                _cache.Remove(KeyEstado(PrestamoEstado.Pendiente));
+                _cache.Set(KeyPrestamo(p.Id), p, TimeSpan.FromMinutes(5));
+                return p;
+            }
+            catch (Exception ex) 
+            {
+                throw new ArgumentException("No fue posible crear el prestamo");
+            }
         }
 
         public async Task<Prestamo?> ObtenerAsync(Guid id, CancellationToken ct)
